@@ -1,7 +1,7 @@
 // Service worker: rende l'app disponibile offline.
 // Quando modifichi un file dell'app, aumenta VERSION: il telefono scaricherà la nuova versione
 // e l'app mostrerà il pulsante "Aggiorna".
-const VERSION = 'palestra-v2';
+const VERSION = 'palestra-v4';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'fonts.css',
   'Barlow-400.woff2', 'Barlow-500.woff2', 'Barlow-600.woff2', 'Barlow-700.woff2',
