@@ -594,6 +594,21 @@ async function scanFiles(files){
 }
 function showRec(out,what){const a=analyse(out.items,out.plans);rec={...a,what};render();
   setTimeout(()=>document.getElementById('rec')?.scrollIntoView({block:'center',behavior:'smooth'}),50);}
+function b64urlBytes(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;}
+async function hashImport(){
+  const m=/^#recupera=([zj])\.(.+)$/.exec(location.hash);if(!m)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  try{let bytes=b64urlBytes(m[2]);
+    if(m[1]==='z')bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    const obj=JSON.parse(new TextDecoder().decode(bytes));const out={items:[],plans:[],depth:0};extractData(obj,'vecchio file',out);
+    tab='scheda';showRec(out,'Dati arrivati dal vecchio file');
+  }catch(e){toast('Dati di recupero non leggibili: usa il file di backup');}
+}
+async function pasteImport(){
+  try{const t=await navigator.clipboard.readText();const obj=JSON.parse(t);const out={items:[],plans:[],depth:0};extractData(obj,'appunti',out);showRec(out,'Ho letto i dati copiati');}
+  catch(e){toast('Negli appunti non ci sono dati validi');}
+}
+addEventListener('hashchange',hashImport);
 function applyRec(){
   if(!rec?.found.length)return;let n=0;
   rec.found.forEach(f=>{sessions.push(adopt(f));n++;});
@@ -639,7 +654,7 @@ function viewScheda(){
   </div></div>
   <div class="sec" id="rec"><h3>Recupera allenamenti</h3><div class="card">
     <p class="small mut" style="margin-top:0">Cerca allenamenti che non sono ancora nell'app e li aggiunge, senza doppioni e senza toccare quelli che hai già. Funziona con la memoria dell'app su questo telefono e con i file di backup (.json), anche più di uno insieme.</p>
-    <div class="row"><button class="btn sm" data-act="scan">🔍 Cerca nel telefono</button><label class="btn sm" for="imp">📂 Scegli file di backup</label><input type="file" id="imp" accept="application/json,.json,text/plain,.txt" multiple hidden></div>
+    <div class="row"><button class="btn sm" data-act="scan">🔍 Cerca nel telefono</button><label class="btn sm" for="imp">📂 Scegli file di backup</label><button class="btn sm" data-act="paste">📋 Incolla dati</button><input type="file" id="imp" accept="application/json,.json,text/plain,.txt" multiple hidden></div>
     ${rec?`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
       <p style="margin:0 0 8px"><b>${esc(rec.what)}.</b> ${rec.found.length?`Trovati <b>${rec.found.length}</b> allenamenti nuovi`:'Nessun allenamento nuovo'}${rec.dup?` · ${rec.dup} già presenti (li salto)`:''}.</p>
       ${rec.found.length?`<div class="tbl"><table><thead><tr><th>Data</th><th>Allenamento</th><th style="text-align:right">Serie</th></tr></thead><tbody>${rec.found.slice(0,30).map(f=>`<tr><td class="num2">${esc(new Date(f.s.date).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'2-digit'}))}</td><td>${esc(wById(f.s.workout)?.name||f.plan?.workouts?.find(w=>w.id===f.s.workout)?.name||f.s.workout)}</td><td class="num2" style="text-align:right">${f.sets}</td></tr>`).join('')}</tbody></table></div>${rec.found.length>30?`<p class="small mut">…e altri ${rec.found.length-30}</p>`:''}
@@ -672,6 +687,7 @@ document.addEventListener('click',ev=>{
   switch(act){
   case 'export':exportBackup();render();break;
   case 'scan':scanPhone();break;
+  case 'paste':pasteImport();break;
   case 'recok':applyRec();break;
   case 'recno':rec=null;render();break;
   case 'install':if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;$('#install').hidden=true});}break;
@@ -746,7 +762,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload();});
 }
 
-boot();
+boot().then(hashImport);
 }
 </script>
 </body>
