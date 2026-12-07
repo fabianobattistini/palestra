@@ -6,8 +6,8 @@
 | `index.html` | l'app |
 | `manifest.webmanifest` | nome, icona e colori per l'installazione su Android |
 | `sw.js` | fa funzionare l'app offline e gestisce gli aggiornamenti |
-| `fonts/`, `fonts.css` | i caratteri, salvati in locale (niente internet richiesto) |
-| `icons/` | le icone dell'app |
+| `*.woff2`, `fonts.css` | i caratteri, salvati in locale (niente internet richiesto) |
+| `icon-*.png`, `icon.svg`, `apple-touch-icon.png` | le icone dell'app |
 | `.nojekyll` | serve a GitHub Pages, non toccarlo |
 
 L'app deve stare su un sito **https**: aperta come file dal telefono non si installa.
@@ -16,7 +16,7 @@ L'app deve stare su un sito **https**: aperta come file dal telefono non si inst
 1. Crea un account su https://github.com (se non ce l'hai).
 2. In alto a destra **+ → New repository**. Nome: `palestra`. Lascialo **Public** e premi **Create repository**.
 3. Nella pagina del repository clicca **uploading an existing file**.
-4. Trascina **tutto il contenuto** di questa cartella (i file e le cartelle `fonts` e `icons`, non la cartella esterna), poi **Commit changes**.
+4. Seleziona **tutti i file** di questa cartella (Ctrl+A / Cmd+A), trascinali nella pagina di GitHub e premi **Commit changes**. Non ci sono sottocartelle.
    - Il file `.nojekyll` è nascosto: su Mac premi Cmd+Shift+. per vederlo, su Windows attiva "Elementi nascosti". Se non riesci a caricarlo l'app funziona lo stesso.
 5. Vai su **Settings → Pages**. In "Branch" scegli `main` e la cartella `/ (root)`, poi **Save**.
 6. Dopo 1-2 minuti l'app è su `https://TUO-NOME-UTENTE.github.io/palestra/`.
@@ -39,5 +39,5 @@ Per cambiare telefono, o se cancelli i dati di Chrome, usa **Importa backup**.
 
 ## Aggiornare l'app in futuro
 1. Sostituisci i file modificati nel repository.
-2. In `sw.js` cambia `VERSION = 'palestra-v1'` in `'palestra-v2'` (e così via a ogni modifica).
+2. In `sw.js` aumenta il numero in `VERSION = 'palestra-v2'` (es. `'palestra-v3'`) (e così via a ogni modifica).
 3. Alla prossima apertura l'app mostra **"Nuova versione disponibile → Aggiorna"**. I tuoi dati restano.

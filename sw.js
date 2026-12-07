@@ -1,16 +1,17 @@
 // Service worker: rende l'app disponibile offline.
 // Quando modifichi un file dell'app, aumenta VERSION: il telefono scaricherà la nuova versione
 // e l'app mostrerà il pulsante "Aggiorna".
-const VERSION = 'palestra-v1';
+const VERSION = 'palestra-v2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'fonts.css',
-  'fonts/Barlow-400.woff2', 'fonts/Barlow-500.woff2', 'fonts/Barlow-600.woff2', 'fonts/Barlow-700.woff2',
-  'fonts/BarlowCondensed-600.woff2', 'fonts/BarlowCondensed-700.woff2', 'fonts/BarlowCondensed-800.woff2',
-  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
+  'Barlow-400.woff2', 'Barlow-500.woff2', 'Barlow-600.woff2', 'Barlow-700.woff2',
+  'BarlowCondensed-600.woff2', 'BarlowCondensed-700.woff2', 'BarlowCondensed-800.woff2',
+  'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)));
+  // Salva un file alla volta: se uno manca, gli altri funzionano lo stesso.
+  e.waitUntil(caches.open(VERSION).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))));
 });
 
 self.addEventListener('activate', e => {

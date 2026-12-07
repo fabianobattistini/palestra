@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Palestra">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="icon" href="icons/icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* VOICE everyday: a training log used between sets, sweaty fingers, headphones on
@@ -320,7 +320,7 @@ function finishTimer(){
   $('#timer').classList.add('go');$('#tclock').textContent='VIA!';$('#tfill').style.width='100%';
   if(settings.vib)try{navigator.vibrate?.([300,120,300])}catch(e){}
   say(T.next?'Recupero finito. '+T.next:'Tempo scaduto');
-  if(settings.notif&&document.hidden)try{navigator.serviceWorker?.ready.then(r=>r.showNotification('Recupero finito',{body:T.next?'Ora: '+T.next:'Tempo scaduto',icon:'icons/icon-192.png',badge:'icons/icon-192.png',vibrate:[300,120,300],tag:'rest',renotify:true,silent:false}))}catch(e){}
+  if(settings.notif&&document.hidden)try{navigator.serviceWorker?.ready.then(r=>r.showNotification('Recupero finito',{body:T.next?'Ora: '+T.next:'Tempo scaduto',icon:'icon-192.png',badge:'icon-192.png',vibrate:[300,120,300],tag:'rest',renotify:true,silent:false}))}catch(e){}
   T.goT=setTimeout(()=>{keepAudio(false);$('#timer').hidden=true;$('#timer').classList.remove('go')},5000);
 }
 function stopTimer(){keepAudio(false);clearInterval(T.iv);T.iv=null;cancelBeeps();clearTimeout(T.goT);$('#timer').hidden=true;$('#timer').classList.remove('go');}
